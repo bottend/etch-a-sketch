@@ -2,6 +2,7 @@ const container = document.querySelector(".square-container");
 
 const dimensionsButton = document.querySelector("#dimensions-button");
 const colorsButton = document.querySelector("#colors-button");
+const clearButton = document.querySelector("#clear-button");
 
 let isColorModeActive = false;
 
@@ -78,4 +79,9 @@ colorsButton.addEventListener("click", () => {
     } else {
         colorsButton.textContent = "Enable random colors";
     }
+});
+
+clearButton.addEventListener("click", () => {
+    clearGrid();
+    renderGrid(dimensions);
 });
