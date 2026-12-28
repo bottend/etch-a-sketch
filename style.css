@@ -16,7 +16,7 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: start;
-    height: 550px;
+    height: 600px;
     gap: 12px;
 }
 
@@ -46,8 +46,8 @@ button:active {
     flex-direction: row;
     flex-wrap: wrap;
     outline: 3px solid black;
-    height: 550px;
-    width: 550px;
+    height: 600px;
+    width: 600px;
 }
 
 .square {
