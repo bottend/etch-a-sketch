@@ -3,3 +3,24 @@
     padding: 0;
     box-sizing: border-box;
 }
+
+body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    outline: 3px solid black;
+    height: 600px;
+    width: 600px;
+}
+
+.square {
+    outline: 0.5px solid black;
+    height: auto;
+}
