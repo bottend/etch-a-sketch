@@ -1,6 +1,9 @@
 const container = document.querySelector(".square-container");
 
 const dimensionsButton = document.querySelector("#dimensions-button");
+const colorsButton = document.querySelector("#colors-button");
+
+let isColorModeActive = false;
 
 function renderGrid(dimensions) {
     for (let i = 0; i < (dimensions ** 2); i++) {
@@ -16,7 +19,11 @@ function renderGrid(dimensions) {
     const squares = document.querySelectorAll(".square");
 
     function changeSquareColor(event) {
-        event.target.style.backgroundColor = "black";
+        if (isColorModeActive) {
+            event.target.style.backgroundColor = generateRandomColorHex();
+        } else {
+            event.target.style.backgroundColor = "black";
+        }
     }
 
     squares.forEach((square) => {
@@ -51,3 +58,24 @@ function handleChangeDimensions() {
         renderGrid(dimensions);
     }
 }
+
+function generateRandomColorHex() {
+    let symbols = "0123456789ABCDEF";
+
+    let color = "#"
+    for (let i = 0; i < 6; i++) {
+        color += symbols[(Math.floor(Math.random() * 16))];
+    }
+
+    return color;
+}
+
+colorsButton.addEventListener("click", () => {
+    isColorModeActive = !isColorModeActive;
+    
+    if (isColorModeActive) {
+        colorsButton.textContent = "Disable random colors";
+    } else {
+        colorsButton.textContent = "Enable random colors";
+    }
+});
