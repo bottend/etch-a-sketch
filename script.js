@@ -1,12 +1,16 @@
 const container = document.querySelector(".square-container");
 const dimensionsButton = document.querySelector("#dimensions-button");
 const colorsButton = document.querySelector("#colors-button");
+const opacityButton = document.querySelector("#opacity-button");
 const clearButton = document.querySelector("#clear-button");
 
 dimensionsButton.addEventListener("click", handleChangeDimensions);
 colorsButton.addEventListener("click", () => {
     handleModeChange("COLOR");
 });
+opacityButton.addEventListener("click", () => {
+    handleModeChange("OPACITY");
+})
 clearButton.addEventListener("click", () => {
     clearGrid();
     renderGrid(dimensions);
@@ -17,10 +21,17 @@ function handleModeChange(newMode) {
         activeMode = "NORMAL";
 
         colorsButton.textContent = "Enable random colors";
+        opacityButton.textContent = "Enable low opacity";
     } else if (newMode === "COLOR") {
         activeMode = "COLOR";
 
         colorsButton.textContent = "Disable random colors";
+        opacityButton.textContent = "Enable low opacity";
+    } else if (newMode === "OPACITY") {
+        activeMode = "OPACITY";
+
+        colorsButton.textContent = "Enable random colors";
+        opacityButton.textContent = "Disable low opacity";
     }
 }
 
@@ -64,10 +75,20 @@ function generateRandomColorHex() {
 function changeSquareColor(event) {
     switch(activeMode) {
         case "NORMAL":
+            event.target.style.opacity = 1;
             event.target.style.backgroundColor = "black";
             break;
         case "COLOR":
+            event.target.style.opacity = 1;
             event.target.style.backgroundColor = generateRandomColorHex();
+            break;
+        case "OPACITY":
+            if (event.target.style.backgroundColor !== "black") {
+                event.target.style.opacity = 0;
+            }
+
+            event.target.style.opacity = parseFloat(event.target.style.opacity) + 0.1;
+            event.target.style.backgroundColor = "black";
             break;
     }
 }
