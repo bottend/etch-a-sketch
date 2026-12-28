@@ -1,10 +1,22 @@
 const container = document.querySelector(".square-container");
-
 const dimensionsButton = document.querySelector("#dimensions-button");
 const colorsButton = document.querySelector("#colors-button");
 const clearButton = document.querySelector("#clear-button");
 
-let isColorModeActive = false;
+dimensionsButton.addEventListener("click", handleChangeDimensions);
+colorsButton.addEventListener("click", () => {
+    isColorModeActive = !isColorModeActive;
+    
+    if (isColorModeActive) {
+        colorsButton.textContent = "Disable random colors";
+    } else {
+        colorsButton.textContent = "Enable random colors";
+    }
+});
+clearButton.addEventListener("click", () => {
+    clearGrid();
+    renderGrid(dimensions);
+});
 
 function renderGrid(dimensions) {
     for (let i = 0; i < (dimensions ** 2); i++) {
@@ -19,44 +31,16 @@ function renderGrid(dimensions) {
 
     const squares = document.querySelectorAll(".square");
 
-    function changeSquareColor(event) {
-        if (isColorModeActive) {
-            event.target.style.backgroundColor = generateRandomColorHex();
-        } else {
-            event.target.style.backgroundColor = "black";
-        }
-    }
-
     squares.forEach((square) => {
         square.addEventListener("mouseenter", changeSquareColor);
     });
 }
-
-let dimensions = 16;
-renderGrid(dimensions);
-
-dimensionsButton.addEventListener("click", handleChangeDimensions);
 
 function clearGrid() {
     let square = container.lastElementChild;
     while (square) {
         container.removeChild(square);
         square = container.lastElementChild;
-    }
-}
-
-function handleChangeDimensions() {
-    const newDimensions = Number(prompt("How many squares per side? (1-100)"));
-
-    if (newDimensions > 100 || newDimensions <= 0 || !Number.isInteger(newDimensions)) {
-        alert("Invalid option! Try again.");
-        handleChangeDimensions();
-    } else if (!newDimensions) {
-        return;
-    } else {
-        dimensions = newDimensions;
-        clearGrid();
-        renderGrid(dimensions);
     }
 }
 
@@ -71,17 +55,29 @@ function generateRandomColorHex() {
     return color;
 }
 
-colorsButton.addEventListener("click", () => {
-    isColorModeActive = !isColorModeActive;
-    
+function changeSquareColor(event) {
     if (isColorModeActive) {
-        colorsButton.textContent = "Disable random colors";
+        event.target.style.backgroundColor = generateRandomColorHex();
     } else {
-        colorsButton.textContent = "Enable random colors";
+        event.target.style.backgroundColor = "black";
     }
-});
+}
 
-clearButton.addEventListener("click", () => {
-    clearGrid();
-    renderGrid(dimensions);
-});
+function handleChangeDimensions() {
+    const newDimensions = Number(prompt("How many squares per side? (1-100)"));
+
+    if (!newDimensions) {
+        return;
+    } else if (newDimensions > 100 || newDimensions <= 0 || !Number.isInteger(newDimensions)) {
+        alert("Invalid option! Try again.");
+        handleChangeDimensions();
+    } else {
+        dimensions = newDimensions;
+        clearGrid();
+        renderGrid(dimensions);
+    }
+}
+
+let dimensions = 16;
+let isColorModeActive = false;
+renderGrid(dimensions);
