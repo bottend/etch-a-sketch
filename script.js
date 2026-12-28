@@ -5,18 +5,24 @@ const clearButton = document.querySelector("#clear-button");
 
 dimensionsButton.addEventListener("click", handleChangeDimensions);
 colorsButton.addEventListener("click", () => {
-    isColorModeActive = !isColorModeActive;
-    
-    if (isColorModeActive) {
-        colorsButton.textContent = "Disable random colors";
-    } else {
-        colorsButton.textContent = "Enable random colors";
-    }
+    handleModeChange("COLOR");
 });
 clearButton.addEventListener("click", () => {
     clearGrid();
     renderGrid(dimensions);
 });
+
+function handleModeChange(newMode) {
+    if (newMode === activeMode) {
+        activeMode = "NORMAL";
+
+        colorsButton.textContent = "Enable random colors";
+    } else if (newMode === "COLOR") {
+        activeMode = "COLOR";
+
+        colorsButton.textContent = "Disable random colors";
+    }
+}
 
 function renderGrid(dimensions) {
     for (let i = 0; i < (dimensions ** 2); i++) {
@@ -56,10 +62,13 @@ function generateRandomColorHex() {
 }
 
 function changeSquareColor(event) {
-    if (isColorModeActive) {
-        event.target.style.backgroundColor = generateRandomColorHex();
-    } else {
-        event.target.style.backgroundColor = "black";
+    switch(activeMode) {
+        case "NORMAL":
+            event.target.style.backgroundColor = "black";
+            break;
+        case "COLOR":
+            event.target.style.backgroundColor = generateRandomColorHex();
+            break;
     }
 }
 
@@ -79,5 +88,5 @@ function handleChangeDimensions() {
 }
 
 let dimensions = 16;
-let isColorModeActive = false;
+let activeMode = "NORMAL";
 renderGrid(dimensions);
