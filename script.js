@@ -1,4 +1,4 @@
-const container = document.querySelector(".container");
+const container = document.querySelector(".square-container");
 
 function renderSquares(dimensions) {
     for (let i = 0; i < (dimensions ** 2); i++) {
